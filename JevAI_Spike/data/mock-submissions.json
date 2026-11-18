@@ -1,0 +1,270 @@
+[
+  {
+    "question": "Given L = [\"Hello,\", \"Everyone.\", \"12345\"], reverse each string in the list using a higher-order function. Return a list.",
+    "sample_ans": "list(map(lambda x: x[::-1], L))",
+    "student_submissions": [
+      "list(map(lambda x: x[::-1], L))",
+      "map(lambda x: x[::-1], L)",
+      "list(map(lambda x: reversed(x), L))",
+      "list(map(x[::-1], L))",
+      "[x[::-1] for x in L]"
+    ],
+    "instructor_context": "Accept an equivalent list comprehension. The requested result must be a list, not a lazy map object."
+  },
+  {
+    "question": "What is printed by this code? Explain briefly.\n\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)",
+    "sample_ans": "[1, 2, 3, 4]. Both names refer to the same list object, so mutating y also changes the list seen through x.",
+    "student_submissions": [
+      "[1, 2, 3, 4] because x and y reference the same list.",
+      "[1, 2, 3]",
+      "It prints [1, 2, 3, 4] because append adds 4 to x.",
+      "[1, 2, 3, 4], because y is a copy of x.",
+      "The output is 4."
+    ]
+  },
+  {
+    "question": "Identify the bug in the function and provide a corrected version.\n\ndef average(nums):\n    total = 0\n    for n in nums:\n        total += n\n    return total / len(nums) - 1",
+    "sample_ans": "The function subtracts 1 from the average because of the misplaced - 1. Correct version: return total / len(nums).",
+    "student_submissions": [
+      "Remove - 1: return total / len(nums).",
+      "Change it to return (total / len(nums)) + 1.",
+      "The function should return total / (len(nums) - 1).",
+      "It has an off-by-one error; use return total / len(nums).",
+      "There is no bug."
+    ],
+    "instructor_context": "Focus on the incorrect arithmetic in the return expression. Empty-list handling is not required unless students mention it."
+  },
+  {
+    "question": "What is the output of the following code?\n\nvalues = [2, 4, 6]\nresult = [v * 2 for v in values if v > 2]\nprint(result)",
+    "sample_ans": "[8, 12]",
+    "student_submissions": [
+      "[8, 12]",
+      "[4, 8, 12]",
+      "[4, 8]",
+      "[8, 12] because 2 is excluded by the condition.",
+      "It prints a generator containing 8 and 12."
+    ]
+  },
+  {
+    "question": "Explain why this function does not correctly accumulate values across calls, and fix it.\n\ndef add_item(item, items=[]):\n    items.append(item)\n    return items",
+    "sample_ans": "The default list is created once when the function is defined and is shared across calls. Use None as the default and create a new list inside: def add_item(item, items=None):\\n    if items is None: items = []\\n    items.append(item)\\n    return items",
+    "student_submissions": [
+      "The default list is shared between calls. Use items=None and initialize items = [] inside when it is None.",
+      "Lists are immutable, so append does not work.",
+      "Set the default to items=[] again but return items.copy().",
+      "The default argument is evaluated once, not each call; use None and make a new list.",
+      "Use def add_item(item, items=list()):"
+    ]
+  },
+  {
+    "question": "What is printed, and why?\n\nfor i in range(3):\n    print(i, end=\" \")",
+    "sample_ans": "0 1 2. range(3) produces 0, 1, and 2; the end argument adds a space instead of a newline after each value.",
+    "student_submissions": [
+      "0 1 2",
+      "0 1 2 3",
+      "1 2 3",
+      "It prints 0 1 2 on one line because range stops before 3.",
+      "0\\n1\\n2"
+    ]
+  },
+  {
+    "question": "The function below is intended to return True when n is even. What is wrong, and how should it be fixed?\n\ndef is_even(n):\n    if n % 2 = 0:\n        return True\n    return False",
+    "sample_ans": "The condition uses assignment (=), which is invalid in an if expression. Use comparison (==): if n % 2 == 0:.",
+    "student_submissions": [
+      "Replace = with == in the condition.",
+      "Use n / 2 == 0.",
+      "Use n % 2 != 1.",
+      "The code has a syntax error because = should be ==.",
+      "Change return False to return None."
+    ]
+  },
+  {
+    "question": "What is the value of result after this code runs?\n\ns = \"python\"\nresult = s[1:5:2]",
+    "sample_ans": "\"yh\"",
+    "student_submissions": [
+      "\"yh\"",
+      "\"ytho\"",
+      "\"yh\" because slicing starts at index 1 and takes every second character up to, but not including, index 5.",
+      "\"pyth\"",
+      "\"hn\""
+    ]
+  },
+  {
+    "question": "A function should count how many times target appears in a list. Identify the logical error and correct it.\n\ndef count_target(values, target):\n    count = 0\n    for value in values:\n        if value == target:\n            count = 1\n    return count",
+    "sample_ans": "The function resets count to 1 instead of incrementing it. Replace count = 1 with count += 1.",
+    "student_submissions": [
+      "Change count = 1 to count += 1.",
+      "The loop should use range(len(values)) instead.",
+      "It only returns 1 if the target is present; increment count for each match.",
+      "Change count = 0 to count = -1.",
+      "Use values.count(target) as the return value."
+    ],
+    "instructor_context": "Accept a correct implementation using the built-in list count method as an alternative."
+  },
+  {
+    "question": "What does this code print?\n\ntry:\n    number = int(\"3.5\")\n    print(\"A\")\nexcept ValueError:\n    print(\"B\")\nprint(\"C\")",
+    "sample_ans": "B followed by C, each on its own line. int(\"3.5\") raises ValueError, so the except block runs and execution continues after the try/except.",
+    "student_submissions": [
+      "B\\nC",
+      "A\\nC",
+      "B only",
+      "It prints B and then C because converting the decimal string directly to int raises ValueError.",
+      "The program crashes before printing anything."
+    ]
+  },
+  {
+    "question": "Write a one-line Python expression that returns the keys of dictionary d as a list, preserving insertion order.",
+    "sample_ans": "list(d.keys())",
+    "student_submissions": [
+      "list(d.keys())",
+      "d.keys()",
+      "list(d.values())",
+      "list(d)",
+      "[key for key in d.keys()]"
+    ],
+    "instructor_context": "Accept list(d) and a correct list comprehension; do not accept a dict_keys view because the question explicitly asks for a list."
+  },
+  {
+    "question": "What is printed?\n\nx = 10\ndef change():\n    x = 5\n    return x\n\nchange()\nprint(x)",
+    "sample_ans": "10. The x assigned inside change is a local variable and does not modify the global x.",
+    "student_submissions": [
+      "10 because the function's x is local.",
+      "5",
+      "10, since change() is called but its return value is not assigned to the global x.",
+      "None",
+      "It raises UnboundLocalError."
+    ]
+  },
+  {
+    "question": "The following code should remove all negative numbers from nums. Explain the problem and give a safe correction.\n\nnums = [3, -1, 4, -2, 5]\nfor n in nums:\n    if n < 0:\n        nums.remove(n)",
+    "sample_ans": "Removing items while iterating over the same list can skip elements as indices shift. A safe correction is nums = [n for n in nums if n >= 0].",
+    "student_submissions": [
+      "Mutating the list during iteration can skip elements. Use nums = [n for n in nums if n >= 0].",
+      "The condition should be n > 0.",
+      "Use nums.remove(-1) and nums.remove(-2).",
+      "Create a new list with [n for n in nums if n >= 0].",
+      "It is safe because the for loop automatically adjusts its index."
+    ]
+  },
+  {
+    "question": "What is the output?\n\nclass Counter:\n    def __init__(self):\n        self.value = 0\n    def increment(self):\n        self.value += 1\n\nc1 = Counter()\nc2 = Counter()\nc1.increment()\nprint(c1.value, c2.value)",
+    "sample_ans": "1 0. Each instance has its own value attribute, so incrementing c1 does not change c2.",
+    "student_submissions": [
+      "1 0",
+      "1 1",
+      "0 0",
+      "1 0 because c1 and c2 are separate instances.",
+      "It raises an AttributeError because increment has no return."
+    ]
+  },
+  {
+    "question": "Given numbers = [1, 2, 3, 4], write an expression that produces a new list containing the squares of only the even numbers.",
+    "sample_ans": "[n ** 2 for n in numbers if n % 2 == 0]",
+    "student_submissions": [
+      "[n ** 2 for n in numbers if n % 2 == 0]",
+      "[n * 2 for n in numbers if n % 2 == 0]",
+      "[n ** 2 if n % 2 == 0 for n in numbers]",
+      "list(map(lambda n: n ** 2, numbers))",
+      "[4, 16]"
+    ]
+  },
+  {
+    "question": "What is printed?\n\na = {\"x\": 1, \"y\": 2}\nb = a.copy()\nb[\"x\"] = 9\nprint(a[\"x\"], b[\"x\"])",
+    "sample_ans": "1 9. copy() creates a separate shallow dictionary, so assigning b[\"x\"] does not change a[\"x\"].",
+    "student_submissions": [
+      "1 9",
+      "9 9",
+      "1 1",
+      "1 9 because b is a separate dictionary.",
+      "It raises KeyError."
+    ]
+  },
+  {
+    "question": "Find the error in this recursive function for computing the factorial of a nonnegative integer, and correct it.\n\ndef factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)",
+    "sample_ans": "There is no base case for n == 0, so factorial(0) recurses indefinitely. Use if n <= 1: return 1.",
+    "student_submissions": [
+      "Add a base case for 0, such as if n == 0: return 1.",
+      "Change n - 1 to n + 1.",
+      "Use if n <= 1: return 1.",
+      "The function needs a loop instead of recursion.",
+      "It already works for every nonnegative integer."
+    ]
+  },
+  {
+    "question": "What is the output, and briefly explain the role of the return statement?\n\ndef greet(name):\n    print(\"Hello\", name)\n\nresult = greet(\"Mia\")\nprint(result)",
+    "sample_ans": "It prints 'Hello Mia' and then 'None'. The function prints a greeting but has no explicit return statement, so it returns None.",
+    "student_submissions": [
+      "Hello Mia\\nNone",
+      "Hello Mia",
+      "Hello Mia\\nMia",
+      "It prints Hello Mia, then None because a function without return returns None.",
+      "It raises a TypeError because result is not returned."
+    ]
+  },
+  {
+    "question": "Given text = \"a,b,c\", write code that creates the list [\"a\", \"b\", \"c\"].",
+    "sample_ans": "text.split(\",\")",
+    "student_submissions": [
+      "text.split(\",\")",
+      "list(text)",
+      "text.split()",
+      "text.split(\", \")",
+      "[\"a\", \"b\", \"c\"]"
+    ]
+  },
+  {
+    "question": "What is printed?\n\nitems = [\"a\", \"b\", \"c\"]\nfor i, item in enumerate(items):\n    print(i, item)",
+    "sample_ans": "0 a\\n1 b\\n2 c. enumerate provides each item's zero-based index together with its value.",
+    "student_submissions": [
+      "0 a\\n1 b\\n2 c",
+      "1 a\\n2 b\\n3 c",
+      "a 0\\nb 1\\nc 2",
+      "It prints each index followed by the corresponding item, starting at index 0.",
+      "It prints only a, b, c."
+    ]
+  },
+  {
+    "question": "The function should return True if every element in values is positive. Identify the bug and correct it.\n\ndef all_positive(values):\n    for value in values:\n        if value <= 0:\n            return True\n    return False",
+    "sample_ans": "The boolean results are reversed. Return False when a nonpositive value is found, and return True after the loop: if value <= 0: return False; return True.",
+    "student_submissions": [
+      "Return False inside the if and True after the loop.",
+      "Change value <= 0 to value > 0.",
+      "Use return all(value > 0 for value in values).",
+      "The function currently returns True when it finds a nonpositive value.",
+      "Change the loop to iterate over range(len(values))."
+    ]
+  },
+  {
+    "question": "What is the value of result?\n\npairs = [(1, \"a\"), (2, \"b\"), (3, \"c\")]\nresult = {number: letter for number, letter in pairs if number != 2}",
+    "sample_ans": "{1: \"a\", 3: \"c\"}",
+    "student_submissions": [
+      "{1: \"a\", 3: \"c\"}",
+      "{1: \"a\", 2: \"b\", 3: \"c\"}",
+      "[\"a\", \"c\"]",
+      "{1: \"a\", 3: \"c\"} because the pair with number 2 is filtered out.",
+      "{(\"1\", \"a\"), (\"3\", \"c\")}"
+    ]
+  },
+  {
+    "question": "In one or two sentences, explain the difference between == and is in Python. Give a simple example of when each is appropriate.",
+    "sample_ans": "== compares values for equality, while is checks whether two references point to the same object. Use == for comparing ordinary values and is commonly for singleton checks such as x is None.",
+    "student_submissions": [
+      "== checks whether values are equal; is checks whether they are the same object. Use is None to test for None.",
+      "They both compare whether two variables are equal.",
+      "is compares memory addresses and == compares values.",
+      "Use is to compare strings and == to compare integers.",
+      "== checks equality, while is checks identity."
+    ]
+  },
+  {
+    "question": "What is printed?\n\nx = [1, 2]\nprint(x * 2)",
+    "sample_ans": "[1, 2, 1, 2]. Multiplying a list by an integer repeats its elements; it does not multiply each element.",
+    "student_submissions": [
+      "[1, 2, 1, 2]",
+      "[2, 4]",
+      "[1, 2]",
+      "The list is repeated twice, producing [1, 2, 1, 2].",
+      "It raises a TypeError."
+    ]
+  }
+]
