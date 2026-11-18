@@ -3,6 +3,7 @@ import json
 import os
 import logging
 import requests
+import time
 
 from pathlib import Path
 from datetime import datetime, timezone
@@ -161,6 +162,8 @@ def generate_rubric(client, item):
         + json.dumps(context, ensure_ascii=False)
     )
 
+    start_time_s = time.time()
+    logging.info("Sent prompt to Gemini")
     response = client.models.generate_content( #! issue occurs in here
         model=GEMINI_MODEL,
         contents=prompt,
@@ -170,6 +173,8 @@ def generate_rubric(client, item):
             temperature=0.2
         )
     )
+    end_time_s = time.time()
+    logging.info("Gemini took %s seconds to respond.", (end_time_s - start_time_s))
 
     rubric = json.loads(response.text)
 
@@ -198,7 +203,6 @@ def generate_rubric(client, item):
 
 # part 2 Jev batch "grading" / scoring
 def grade_submission(submission, question, sample_answer, categories):
-
     state = {
         "question": question,
         "sample_answer": sample_answer,
@@ -224,6 +228,8 @@ def grade_submission(submission, question, sample_answer, categories):
         "questions": questions
     }
 
+    start_time_s = time.time()
+    logging.info("Requested Jev...")
     response = requests.post(
         JEV_URL,
         headers={
@@ -233,6 +239,9 @@ def grade_submission(submission, question, sample_answer, categories):
         json=payload,
         timeout=90
     )
+
+    end_time_s = time.time()
+    logging.info("Jev took %s seconds to respond.", (end_time_s - start_time_s))
 
     response.raise_for_status(); data:dict = response.json()
 
@@ -266,13 +275,7 @@ def grade_submission(submission, question, sample_answer, categories):
         "raw_response": data
     }
 
-
-# --------------------------------------------------
-# QUESTION PROCESSING
-# --------------------------------------------------
-
 def process_question(client, item, question_index):
-
     logging.info("Processing question %s", question_index)
 
     rubric = generate_rubric(client, item)
@@ -368,15 +371,11 @@ def main():
     items = load_data()
     client = genai.Client(api_key=GEMINI_KEY)
     output = {
-        "run_started_utc": datetime.now(
-            timezone.utc
-        ).isoformat(),
-
+        "run_started_utc": datetime.now(timezone.utc).isoformat(),
         "models": {
             "gemini": GEMINI_MODEL,
             "jev": JEV_MODEL
         },
-
         "questions": []
     }
 
@@ -391,7 +390,6 @@ def main():
 
                 output["questions"].append(question_result)
             except Exception as error:
-
                 logging.exception(
                     "Question %s failed",
                     index
@@ -416,13 +414,9 @@ def main():
     finally:
         client.close()
 
-    output["run_finished_utc"] = datetime.now(
-        timezone.utc
-    ).isoformat()
+    output["run_finished_utc"] = datetime.now(timezone.utc).isoformat()
 
     save_output(output)
-
-    logging.info("Finished processing dataset.")
     logging.info("Results saved to %s", OUTPUT_FILE)
 
 

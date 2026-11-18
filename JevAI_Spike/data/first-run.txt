@@ -1,0 +1,191 @@
+2026-11-18 01:12:57,081 [INFO] Finished processing dataset.
+2026-11-18 01:12:57,081 [INFO] Results saved to C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\data\output.json
+2026-11-18 01:16:22,889 [INFO] Processing question 0
+2026-11-18 01:16:22,896 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:16:34,840 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:16:34,855 [INFO] Gemini generated 3 categories. Tokens: 860
+2026-11-18 01:16:34,855 [INFO] Grading submission 1/5
+2026-11-18 01:16:35,023 [INFO] Grading submission 2/5
+2026-11-18 01:16:35,179 [INFO] Grading submission 3/5
+2026-11-18 01:16:35,278 [INFO] Grading submission 4/5
+2026-11-18 01:16:35,393 [INFO] Grading submission 5/5
+2026-11-18 01:16:35,533 [INFO] Processing question 1
+2026-11-18 01:16:35,533 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:19:00,041 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:19:00,042 [INFO] Gemini generated 2 categories. Tokens: 685
+2026-11-18 01:19:00,043 [INFO] Grading submission 1/5
+2026-11-18 01:19:00,207 [INFO] Grading submission 2/5
+2026-11-18 01:19:00,309 [INFO] Grading submission 3/5
+2026-11-18 01:19:00,515 [INFO] Grading submission 4/5
+2026-11-18 01:19:00,622 [INFO] Grading submission 5/5
+2026-11-18 01:19:00,751 [INFO] Processing question 2
+2026-11-18 01:19:00,751 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:19:10,865 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:19:10,872 [INFO] Gemini generated 2 categories. Tokens: 702
+2026-11-18 01:19:10,872 [INFO] Grading submission 1/5
+2026-11-18 01:19:11,050 [INFO] Grading submission 2/5
+2026-11-18 01:19:11,193 [INFO] Grading submission 3/5
+2026-11-18 01:19:11,280 [INFO] Grading submission 4/5
+2026-11-18 01:19:11,407 [INFO] Grading submission 5/5
+2026-11-18 01:19:11,532 [INFO] Processing question 3
+2026-11-18 01:19:11,532 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:21:17,854 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:21:17,856 [INFO] Gemini generated 2 categories. Tokens: 729
+2026-11-18 01:21:17,856 [INFO] Grading submission 1/5
+2026-11-18 01:21:17,997 [INFO] Grading submission 2/5
+2026-11-18 01:21:18,122 [INFO] Grading submission 3/5
+2026-11-18 01:21:18,218 [INFO] Grading submission 4/5
+2026-11-18 01:21:18,348 [INFO] Grading submission 5/5
+2026-11-18 01:21:18,485 [INFO] Processing question 4
+2026-11-18 01:21:18,485 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:25:38,736 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:25:38,739 [INFO] Gemini generated 2 categories. Tokens: 743
+2026-11-18 01:25:38,739 [INFO] Grading submission 1/5
+2026-11-18 01:25:38,872 [INFO] Grading submission 2/5
+2026-11-18 01:25:38,962 [INFO] Grading submission 3/5
+2026-11-18 01:25:39,098 [INFO] Grading submission 4/5
+2026-11-18 01:25:39,224 [INFO] Grading submission 5/5
+2026-11-18 01:25:39,379 [INFO] Processing question 5
+2026-11-18 01:25:39,380 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:25:54,974 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:25:54,976 [INFO] Gemini generated 2 categories. Tokens: 782
+2026-11-18 01:25:54,976 [INFO] Grading submission 1/5
+2026-11-18 01:25:55,107 [INFO] Grading submission 2/5
+2026-11-18 01:25:55,225 [INFO] Grading submission 3/5
+2026-11-18 01:25:55,336 [INFO] Grading submission 4/5
+2026-11-18 01:25:55,451 [INFO] Grading submission 5/5
+2026-11-18 01:25:55,625 [INFO] Processing question 6
+2026-11-18 01:25:55,626 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:25:56,118 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 01:25:56,119 [ERROR] Question 6 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\chat_model.py", line 391, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\chat_model.py", line 278, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\chat_model.py", line 164, in generate_rubric
+    response = client.models.generate_content(
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 01:25:56,145 [INFO] Processing question 7
+2026-11-18 01:25:56,145 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:27:53,339 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:27:53,346 [INFO] Gemini generated 2 categories. Tokens: 589
+2026-11-18 01:27:53,346 [INFO] Grading submission 1/5
+2026-11-18 01:27:53,439 [INFO] Grading submission 2/5
+2026-11-18 01:27:53,596 [INFO] Grading submission 3/5
+2026-11-18 01:27:53,688 [INFO] Grading submission 4/5
+2026-11-18 01:27:53,781 [INFO] Grading submission 5/5
+2026-11-18 01:27:53,918 [INFO] Processing question 8
+2026-11-18 01:27:53,918 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:30:13,985 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:30:13,987 [INFO] Gemini generated 2 categories. Tokens: 782
+2026-11-18 01:30:13,987 [INFO] Grading submission 1/5
+2026-11-18 01:30:14,098 [INFO] Grading submission 2/5
+2026-11-18 01:30:14,188 [INFO] Grading submission 3/5
+2026-11-18 01:30:14,326 [INFO] Grading submission 4/5
+2026-11-18 01:30:14,445 [INFO] Grading submission 5/5
+2026-11-18 01:30:14,597 [INFO] Processing question 9
+2026-11-18 01:30:14,597 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:30:33,315 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:30:33,317 [INFO] Gemini generated 2 categories. Tokens: 800
+2026-11-18 01:30:33,318 [INFO] Grading submission 1/5
+2026-11-18 01:30:33,484 [INFO] Grading submission 2/5
+2026-11-18 01:30:33,597 [INFO] Grading submission 3/5
+2026-11-18 01:30:33,693 [INFO] Grading submission 4/5
+2026-11-18 01:30:33,803 [INFO] Grading submission 5/5
+2026-11-18 01:30:33,944 [INFO] Processing question 10
+2026-11-18 01:30:33,945 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:31:03,913 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:31:03,914 [INFO] Gemini generated 2 categories. Tokens: 642
+2026-11-18 01:31:03,915 [INFO] Grading submission 1/5
+2026-11-18 01:31:04,019 [INFO] Grading submission 2/5
+2026-11-18 01:31:04,153 [INFO] Grading submission 3/5
+2026-11-18 01:31:04,242 [INFO] Grading submission 4/5
+2026-11-18 01:31:04,365 [INFO] Grading submission 5/5
+2026-11-18 01:31:04,526 [INFO] Processing question 11
+2026-11-18 01:31:04,527 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:31:19,386 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:31:19,389 [INFO] Gemini generated 2 categories. Tokens: 569
+2026-11-18 01:31:19,389 [INFO] Grading submission 1/5
+2026-11-18 01:31:19,516 [INFO] Grading submission 2/5
+2026-11-18 01:31:19,653 [INFO] Grading submission 3/5
+2026-11-18 01:31:19,783 [INFO] Grading submission 4/5
+2026-11-18 01:31:19,876 [INFO] Grading submission 5/5
+2026-11-18 01:31:20,026 [INFO] Processing question 12
+2026-11-18 01:31:20,026 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:31:40,500 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:31:40,508 [INFO] Gemini generated 2 categories. Tokens: 681
+2026-11-18 01:31:40,509 [INFO] Grading submission 1/5
+2026-11-18 01:31:40,679 [INFO] Grading submission 2/5
+2026-11-18 01:31:40,809 [INFO] Grading submission 3/5
+2026-11-18 01:31:40,932 [INFO] Grading submission 4/5
+2026-11-18 01:31:41,107 [INFO] Grading submission 5/5
+2026-11-18 01:31:41,250 [INFO] Processing question 13
+2026-11-18 01:31:41,250 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:32:06,001 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:32:06,003 [INFO] Gemini generated 2 categories. Tokens: 710
+2026-11-18 01:32:06,004 [INFO] Grading submission 1/5
+2026-11-18 01:32:06,132 [INFO] Grading submission 2/5
+2026-11-18 01:32:06,231 [INFO] Grading submission 3/5
+2026-11-18 01:32:06,329 [INFO] Grading submission 4/5
+2026-11-18 01:32:06,452 [INFO] Grading submission 5/5
+2026-11-18 01:32:06,599 [INFO] Processing question 14
+2026-11-18 01:32:06,599 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 01:32:20,060 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-18 01:32:20,062 [INFO] Gemini generated 3 categories. Tokens: 810
+2026-11-18 01:32:20,062 [INFO] Grading submission 1/5
+2026-11-18 01:32:20,222 [INFO] Grading submission 2/5
+2026-11-18 01:32:20,340 [INFO] Grading submission 3/5
+2026-11-18 01:32:20,472 [INFO] Grading submission 4/5
+2026-11-18 01:32:20,598 [INFO] Grading submission 5/5
+2026-11-18 01:32:20,757 [INFO] Processing question 15

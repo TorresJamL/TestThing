@@ -1678,3 +1678,699 @@ google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'messa
 2026-11-18 01:32:20,598 [INFO] Grading submission 5/5
 2026-11-18 01:32:20,757 [INFO] Processing question 15
 2026-11-18 01:32:20,758 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:50:55,244 [INFO] Processing question 0
+2026-11-18 10:50:55,244 [INFO] Sent prompt to Gemini
+2026-11-18 10:50:55,252 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:51:04,542 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:51:04,547 [ERROR] Question 0 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:51:04,630 [INFO] Processing question 1
+2026-11-18 10:51:04,630 [INFO] Sent prompt to Gemini
+2026-11-18 10:51:04,631 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:52:01,018 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:52:01,019 [ERROR] Question 1 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:52:01,021 [INFO] Processing question 2
+2026-11-18 10:52:01,022 [INFO] Sent prompt to Gemini
+2026-11-18 10:52:01,022 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:52:05,297 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:52:05,300 [ERROR] Question 2 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:52:05,308 [INFO] Processing question 3
+2026-11-18 10:52:05,308 [INFO] Sent prompt to Gemini
+2026-11-18 10:52:05,309 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:53:15,887 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:53:15,888 [ERROR] Question 3 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:53:15,890 [INFO] Processing question 4
+2026-11-18 10:53:15,890 [INFO] Sent prompt to Gemini
+2026-11-18 10:53:15,890 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:53:24,639 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:53:24,640 [ERROR] Question 4 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:53:24,645 [INFO] Processing question 5
+2026-11-18 10:53:24,645 [INFO] Sent prompt to Gemini
+2026-11-18 10:53:24,645 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:53:28,517 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:53:28,517 [ERROR] Question 5 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:53:28,519 [INFO] Processing question 6
+2026-11-18 10:53:28,519 [INFO] Sent prompt to Gemini
+2026-11-18 10:53:28,520 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:53:29,223 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:53:29,224 [ERROR] Question 6 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:53:29,226 [INFO] Processing question 7
+2026-11-18 10:53:29,226 [INFO] Sent prompt to Gemini
+2026-11-18 10:53:29,227 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:53:29,702 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:53:29,702 [ERROR] Question 7 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:53:29,705 [INFO] Processing question 8
+2026-11-18 10:53:29,705 [INFO] Sent prompt to Gemini
+2026-11-18 10:53:29,706 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:53:37,541 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:53:37,543 [ERROR] Question 8 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:53:37,548 [INFO] Processing question 9
+2026-11-18 10:53:37,548 [INFO] Sent prompt to Gemini
+2026-11-18 10:53:37,549 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:54:05,565 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:54:05,566 [ERROR] Question 9 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:54:05,571 [INFO] Processing question 10
+2026-11-18 10:54:05,571 [INFO] Sent prompt to Gemini
+2026-11-18 10:54:05,572 [INFO] AFC is enabled with max remote calls: 10.
+2026-11-18 10:55:06,099 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-11-18 10:55:06,102 [ERROR] Question 10 failed
+Traceback (most recent call last):
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 385, in main
+    question_result = process_question(
+        client,
+        item,
+        index
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 281, in process_question
+    rubric = generate_rubric(client, item)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\rubric_model.py", line 167, in generate_rubric
+    response = client.models.generate_content( #! issue occurs in here
+        model=GEMINI_MODEL,
+    ...<5 lines>...
+        )
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6204, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 6045, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\models.py", line 4573, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2369, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2145, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Zingiez\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\_api_client.py", line 2122, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Zingiez\Documents\CS423 - Senior Design\JevAI_Spike\.venv\Lib\site-packages\google\genai\errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-11-18 10:55:06,109 [INFO] Processing question 11
+2026-11-18 10:55:06,110 [INFO] Sent prompt to Gemini
+2026-11-18 10:55:06,110 [INFO] AFC is enabled with max remote calls: 10.
