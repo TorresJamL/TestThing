@@ -1,4 +1,5 @@
 import json
+import requests
 import os
 from dotenv import load_dotenv
 load_dotenv()
@@ -29,6 +30,14 @@ For this, Gemini does the following
 
 Jev's job then becomes the following:
 - For each student submission
-    - For each given rubric category:
-        - Score the student 
+    - For each given rubric category: (Preferably in batch if possible)
+        - Score the student for a given rubric category based on how accurate the category is to a student's answer
+
+The program should compile these result together in a list in the same order as the list of student submissions so the 0th submission refers to the 0th "output"?
 """
+
+def main():
+    pass
+
+if __name__ == "__main__":
+    main()
