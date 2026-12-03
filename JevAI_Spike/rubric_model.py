@@ -23,8 +23,9 @@ LOG_FILE = DATA_DIR / "run.log"
 GEMINI_KEY = os.getenv("GEMINI_KEY")
 JEV_KEY = os.getenv("JEV_KEY")
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-JEV_MODEL = os.getenv("JEV_MODEL", "jev-latest")
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+JEV_MODEL = "jev-latest"
+
 JEV_URL = os.getenv(
     "JEV_URL",
     "https://api.typesafe.ai/v1/systemone"
@@ -295,12 +296,7 @@ def process_question(client, item, question_index):
     jev_cost_known = True
 
     for index, submission in enumerate(submissions):
-
-        logging.info(
-            "Grading submission %s/%s",
-            index + 1,
-            len(submissions)
-        )
+        logging.info("Grading submission %s/%s", index + 1, len(submissions))
 
         try:
             result = grade_submission(

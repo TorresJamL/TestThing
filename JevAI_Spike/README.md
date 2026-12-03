@@ -1,13 +1,11 @@
 # Generative-to-Structured Tech Test
-Just in case I forget:
-```bat 
-cd .\JevAI_Spike\; .venv\Scripts\activate
-```
-
+Just in case I forget:cd .\JevAI_Spike\ ; .venv\Scripts\activate
+> ```
 If any import fails or smth like that:
 >python -m pip install -U google-genai
+python -m pip install -U dotenv 
 
-## First Test: Grading-esque Flow
+## First Run: Grading-esque Flow
 Gemini used to create an entire sample rubric given the question, sample answer, list of student submissions
 Jev is given this rubric and is asked to score based on it
 
@@ -92,9 +90,95 @@ Outright I will mention Gemini is an issue for two reasons that boil that to the
 | 14   | 2   | 13   | N/A   |
 | 15   | N/A   | > 400   | Never finished execution. (Process Manually Killed)   |
 
-
-
 It is worth noting there are 23 test total, but whilst testing Q15, I had to close my laptop to go somewhere else, so I stopped the execution manually there.
+
+**Jev**
+For the first run, I only had logging for gemini token usage per request. So no fancy table here.
+Overall Jev used 51,397 Tokens, across 60 requests. 
+So roughly **856.617** tokens per request. 
+
+Cost is $0.042 per million tokens
+I felt like using latex in markdown so here's the general formula (mostly for me since i forgot it already)
+$$
+\text{Cost} = \frac{\text{Tokens}}{1,000,000} \times 0.042
+$$
+Total cost: \$0.00216
+Approximate cost per request: \$0.000036
+
+So uh, not really that much
+
+## Second Run: Nothing Changes
+Gemini experienced high demand on every question.
+> ./data/HorridFailure.json 
+
+## Third Run: Gemini Super Death
+It unfortunately passed away due to exceeded quota usage from all the good status code 503s it gave me
+> ./data/QuotaExceededFailure.json
+
+## Fourth Run: Hope
+Gemini Model changed from gemini-3.8-flash  -> gemini-3.5-flash-lite
+Technically a downgrade, but the request per minute limit is 15 not 5.
+
+All test completed some failed, most passed.
+
+**Gemini**
+| Question # | # of Generated Categories | Time Spent Processing (seconds) | Errors (if any) 
+|----------|----------|----------|----------|
+| 0   | 3   | 7.5 | N/A   |
+| 1   | 2   | 5.67   | N/A   |
+| 2   | N/A   | N/A   | 503   |
+| 3   | N/A | N/A | 503   |
+| 4   | 2   | 6.13   | N/A   |
+| 5   | N/A   | N/A   | 503   |
+| 6   | 3 | 6.4 | N/A   |
+| 7   | 2   | 6.7   | N/A   |
+| 8   | 2   | 7.7 | N/A   |
+| 9   | N/A | N/A   | 503   |
+| 10   | N/A   | N/A | 503   |
+| 11   | 2   | 1.89   | N/A   |
+| 12   | 3   | 2.76 | N/A   |
+| 13  | 3 | 7.46   | N/A   |
+| 14   | 3 | 5.51   | N/A   |
+| 15   | 2   | 7.19   | N/A   |
+| 16   | N/A   | N/A   | 503   |
+| 17   | N/A   | N/A   | 503   |
+| 18   | 3   | 2.33   | N/A   |
+| 19   | N/A   | N/A   | 503   |
+| 20   | 3   | 6.4   | N/A   |
+| 21   | 3   | 6.8   | N/A   |
+| 22   | N/A   | N/A   | 503   |
+| 23   | 2   | 5.79   | N/A   |
+
+**Jev**
+| Question # | Tokens Used | t1 | t2 | t3 | t4 | t5 | overall time |
+|----------|----------|----------|----------|----------|----------|----------|----------|
+| 0  | 4138 | 0.40 | 0.32 | 0.35 | 0.35 | 0.33 | 1.75 |
+| 1  | 3588 | 0.61 | 0.36 | 0.46 | 0.35 | 0.33 | 2.11 |
+| 2  | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 3  | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 4  | 3798 | 0.43 | 0.31 | 0.29 | 0.36 | 0.36 | 1.75 |
+| 5  | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 6  | 4270 | 0.35 | 0.36 | 0.32 | 0.46 | 0.35 | 1.85 |
+| 7  | 3545 | 0.37 | 0.32 | 0.36 | 0.35 | 0.36 | 1.75 |
+| 8  | 3799 | 0.41 | 0.39 | 0.39 | 0.35 | 0.92 | 2.47 |
+| 9  | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 10 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 11 | 3712 | 0.38 | 0.32 | 0.30 | 0.38 | 0.36 | 1.74 |
+| 12 | 5020 | 0.35 | 0.30 | 0.33 | 0.38 | 0.34 | 1.71 |
+| 13 | 4541 | 0.41 | 0.37 | 0.35 | 0.39 | 0.34 | 1.87 |
+| 14 | 4380 | 0.42 | 0.40 | 0.35 | 0.36 | 0.36 | 1.88 |
+| 15 | 3635 | 0.40 | 0.31 | 0.32 | 0.66 | 0.37 | 2.07 |
+| 16 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 17 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 18 | 4473 | 0.49 | 0.42 | 0.37 | 0.37 | 0.39 | 2.05 |
+| 19 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 20 | 4343 | 0.42 | 0.34 | 0.33 | 0.32 | 0.40 | 1.82 |
+| 21 | 4562 | 0.37 | 0.38 | 0.30 | 0.31 | 0.33 | 1.70 |
+| 22 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| 23 | 3500 | 0.37 | 0.31 | 0.34 | 0.37 | 0.34 | 1.73 |
+
+
+
 
 
 

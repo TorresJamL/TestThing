@@ -1,0 +1,87 @@
+{
+  "run_started_utc": "2026-11-18T15:50:55.244354+00:00",
+  "models": {
+    "gemini": "gemini-3.8-flash",
+    "jev": "jev-latest"
+  },
+  "questions": [
+    {
+      "question_index": 0,
+      "question": "Given L = [\"Hello,\", \"Everyone.\", \"12345\"], reverse each string in the list using a higher-order function. Return a list.",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 1,
+      "question": "What is printed by this code? Explain briefly.\n\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 2,
+      "question": "Identify the bug in the function and provide a corrected version.\n\ndef average(nums):\n    total = 0\n    for n in nums:\n        total += n\n    return total / len(nums) - 1",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 3,
+      "question": "What is the output of the following code?\n\nvalues = [2, 4, 6]\nresult = [v * 2 for v in values if v > 2]\nprint(result)",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 4,
+      "question": "Explain why this function does not correctly accumulate values across calls, and fix it.\n\ndef add_item(item, items=[]):\n    items.append(item)\n    return items",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 5,
+      "question": "What is printed, and why?\n\nfor i in range(3):\n    print(i, end=\" \")",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 6,
+      "question": "The function below is intended to return True when n is even. What is wrong, and how should it be fixed?\n\ndef is_even(n):\n    if n % 2 = 0:\n        return True\n    return False",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 7,
+      "question": "What is the value of result after this code runs?\n\ns = \"python\"\nresult = s[1:5:2]",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 8,
+      "question": "A function should count how many times target appears in a list. Identify the logical error and correct it.\n\ndef count_target(values, target):\n    count = 0\n    for value in values:\n        if value == target:\n            count = 1\n    return count",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 9,
+      "question": "What does this code print?\n\ntry:\n    number = int(\"3.5\")\n    print(\"A\")\nexcept ValueError:\n    print(\"B\")\nprint(\"C\")",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    },
+    {
+      "question_index": 10,
+      "question": "Write a one-line Python expression that returns the keys of dictionary d as a list, preserving insertion order.",
+      "status": "error",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "results": []
+    }
+  ],
+  "run_updated_utc": "2026-11-18T15:55:06.108685+00:00"
+}
