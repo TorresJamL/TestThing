@@ -1,6 +1,7 @@
 # Generative-to-Structured Tech Test
-Just in case I forget:cd .\JevAI_Spike\ ; .venv\Scripts\activate
-> ```
+Just in case I forget:
+> cd .\JevAI_Spike\ ; .venv\Scripts\activate
+
 If any import fails or smth like that:
 >python -m pip install -U google-genai
 python -m pip install -U dotenv 

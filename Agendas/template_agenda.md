@@ -1,9 +1,9 @@
 [greeting]
 
-# [MM] [DD], [YYY] Pre-Meeting
+# [MM] [DD], [YYYY] Pre-Meeting
 **Meeting Room**: [room]
 
-**Date & Time**: [MM/DD/YYY], [Time]
+**Date & Time**: [MM/DD/YYYY], [Time]
 
 ## Agenda
 **Primary Topic(s)**: 
