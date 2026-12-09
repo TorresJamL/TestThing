@@ -179,8 +179,20 @@ All test completed some failed, most passed.
 | 23 | 3500 | 0.37 | 0.31 | 0.34 | 0.37 | 0.34 | 1.73 |
 
 
+### Jev Cost Statistics
+Across the 24 questions, Jev successfully processed 15, accumulating 63,304 tokens. The remaining 9 questions failed due to Gemini's 503 errors and therefore were not processed by Jev.
 
+Using the pricing rate of $0.042 per million tokens:
+$$
+\text{Total Cost} =
+\frac{63,304}{1,000,000} \times 0.042
+= 0.002658768
+$$
 
+This puts the total processing cost at approximately $0.00266, or about a quarter of a cent.
+
+### Post Sponsor Meet Results 
+The sponsor expressed that although this was impressive, it lacked the "human in the loop" aspect he was envisioning. Although, this finds trends, it uses the trends to make a rubric which is not what the sponsor wanted. What the sponsor wanted to acheive was a statistical analysis of the trend data found. In particular, by using (PSA) Principle Component Analysis on the trends found. (The scores are contributed by Jev)
 
 
 
